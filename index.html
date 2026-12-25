@@ -79,6 +79,7 @@ section.screen{min-height:calc(100vh - 70px);position:relative}
 .center-mark i{font-family:Georgia,serif;font-weight:400;font-size:45.6px}
 .tile{width:56.7%;max-width:147.42px;animation:card-drift 7s ease-in-out infinite;margin:0;padding:0;background:none;border:0}
 .tile.t2{animation-duration:8.5s;animation-delay:-3s}
+.tile.t3{grid-column:2;animation-duration:7.8s;animation-delay:-5s}
 .tile:hover,.tile:focus-within,.brand-card:hover,.brand-card:focus-within{animation-play-state:paused}
 .frame{display:block;width:100%;padding:4.2px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.12);transition:transform .25s,box-shadow .25s;cursor:pointer;text-align:left}
 .tile:hover .frame{transform:scale(1.04);box-shadow:0 16px 36px rgba(0,0,0,.18)}
@@ -91,6 +92,7 @@ section.screen{min-height:calc(100vh - 70px);position:relative}
 @keyframes enter{from{opacity:0;scale:.94;translate:0 14px}to{opacity:1;scale:1;translate:0 0}}
 .tile,.brand-card{animation-duration:7s,.9s;animation-timing-function:ease-in-out,ease-out;animation-iteration-count:infinite,1;animation-fill-mode:none,backwards}
 .tile.t2{animation-duration:8.5s,.9s}
+.tile.t3{animation-duration:7.8s,.9s}
 
 /* brands */
 .about{max-width:520px;margin:12px auto 18px;padding-top:18px;text-align:center}
@@ -132,6 +134,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   .center-mark strong{font-size:43.2px}
   .center-mark i{font-size:36px}
   .tile{max-width:124.74px}
+  .tile.t3{grid-column:1/-1}
   .brands{max-width:280px;margin:12px auto 8px;padding-top:16px}
   .brands h2{margin-bottom:24px;font-size:8px}
   .brand-grid{gap:16px}
@@ -167,8 +170,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <div class="head">
     <p class="tag">The book collection</p>
     <div class="filters" role="group" aria-label="Filter books">
-      <button type="button" data-f="all" aria-pressed="true">All [2]</button>
-      <button type="button" data-f="published" aria-pressed="false">Published [2]</button>
+      <button type="button" data-f="all" aria-pressed="true">All [3]</button>
+      <button type="button" data-f="published" aria-pressed="false">Published [3]</button>
       <button type="button" data-f="upcoming" aria-pressed="false">Upcoming [0]</button>
     </div>
   </div>
@@ -186,6 +189,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <img src="assets/chatgpt.jpg" width="1600" height="2560" alt="AI는 기세다! ChatGPT편 표지">
       </button>
       <figcaption class="cap"><b lang="ko">002 · AI는 기세다 - ChatGPT편</b>Korean ebook, 266 pages<br>Published Nov. 2026<br><a href="https://gum.co/u/zb7kc90l" target="_blank" rel="noopener noreferrer">Buy / 구매</a></figcaption>
+    </figure>
+    <figure class="tile t3" data-status="published">
+      <button class="frame" type="button" data-book="rainy" aria-label="Rainy Days 상세 보기">
+        <img src="assets/rainy-days.jpg" width="899" height="1164" alt="Rainy Days: A Coloring Book for Ages 3+ 표지">
+      </button>
+      <figcaption class="cap"><b>003 · Rainy Days</b>Coloring book, ages 3+<br>Published Dec. 2026<br><a href="https://link.amazon/B0e53m4TV" target="_blank" rel="noopener noreferrer">Buy / 구매</a></figcaption>
     </figure>
   </div>
 
@@ -229,7 +238,10 @@ const BOOKS={
     buy:'https://gum.co/u/qo8mvlah'},
   chatgpt:{img:'assets/chatgpt.jpg',title:'AI는 기세다! ChatGPT편',meta:'Korean language · Digital book',
     desc:'아줌마도 개인 비서가 있다! 학교 메일과 병원 질문부터 영어 전화 연습, 생활 속 문서 정리까지. ChatGPT를 나만의 챗비서로 쓰는 방법과 상황에 맞게 복사해서 쓸 수 있는 명령문 110개를 담았습니다.',
-    buy:'https://gum.co/u/zb7kc90l'}
+    buy:'https://gum.co/u/zb7kc90l'},
+  rainy:{img:'assets/rainy-days.jpg',title:'Rainy Days: A Coloring Book for Ages 3+',meta:'English · Paperback coloring book · The Days Collection, Book 2',
+    desc:'비 오는 날, 보미가 하트 모양 열쇠를 찾았어요. 그 열쇠로 작은 인형의 집을 열면 비밀 정원과 깜짝 선물, 신나는 놀이가 기다립니다. 세 살 아이도 쉽게 칠할 수 있는 그림 45장이 들어 있고, 그림은 모두 한쪽 면에만 인쇄돼 있어요.',
+    buy:'https://link.amazon/B0e53m4TV',shop:'Amazon'}
 };
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function route(){
@@ -253,7 +265,7 @@ $$('.frame').forEach(fr=>fr.addEventListener('click',()=>{
   $('#dlg-img').src=d.img; $('#dlg-img').alt=d.title+' 표지';
   $('#dlg-title').textContent=d.title; $('#dlg-meta').textContent=d.meta; $('#dlg-desc').textContent=d.desc;
   const a=$('#dlg-action'); a.textContent='';
-  if(d.buy){const l=document.createElement('a');l.className='buy';l.href=d.buy;l.target='_blank';l.rel='noopener noreferrer';l.textContent='Buy on Gumroad';a.append(l)}
+  if(d.buy){const l=document.createElement('a');l.className='buy';l.href=d.buy;l.target='_blank';l.rel='noopener noreferrer';l.textContent='Buy on '+(d.shop||'Gumroad');a.append(l)}
   else{const s=document.createElement('span');s.className='soon';s.textContent='Release date to be announced';a.append(s)}
   dlg.showModal();
 }));
