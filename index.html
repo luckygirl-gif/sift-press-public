@@ -74,12 +74,12 @@ section.screen{min-height:calc(100vh - 70px);position:relative}
 .filters button{background:none;border:0;border-bottom:1px solid transparent;padding:0 0 3px;font-family:"Courier New",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .filters button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .gallery{display:grid;grid-template-columns:1fr .75fr 1fr;gap:50px;min-height:560px;align-items:center;justify-items:center;max-width:980px;margin:0 auto}
-.center-mark{text-align:center;line-height:1}
-.center-mark strong{display:block;font-size:55.2px;font-weight:700;letter-spacing:-.03em}
-.center-mark i{font-family:Georgia,serif;font-weight:400;font-size:45.6px}
+.center-mark{text-align:center;line-height:1;white-space:nowrap}
+.center-mark strong{display:inline;font-size:55.2px;font-weight:700;letter-spacing:-.03em}
+.center-mark i{font-family:Georgia,serif;font-weight:400;font-size:45.6px;margin-left:.15em}
 .tile{width:56.7%;max-width:147.42px;animation:card-drift 7s ease-in-out infinite;margin:0;padding:0;background:none;border:0}
 .tile.t2{animation-duration:8.5s;animation-delay:-3s}
-.tile.t3{grid-column:2;animation-duration:7.8s;animation-delay:-5s}
+.tile.t3{grid-column:1/-1;width:min(147.42px,calc((100% - 100px)/2.75*.567));animation-duration:7.8s;animation-delay:-5s}
 .tile:hover,.tile:focus-within,.brand-card:hover,.brand-card:focus-within{animation-play-state:paused}
 .frame{display:block;width:100%;padding:4.2px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.12);transition:transform .25s,box-shadow .25s;cursor:pointer;text-align:left}
 .tile:hover .frame{transform:scale(1.04);box-shadow:0 16px 36px rgba(0,0,0,.18)}
@@ -134,7 +134,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   .center-mark strong{font-size:43.2px}
   .center-mark i{font-size:36px}
   .tile{max-width:124.74px}
-  .tile.t3{grid-column:1/-1}
+  .tile.t3{grid-column:1/-1;width:min(124.74px,calc((100% - 24px)/2*.567))}
   .brands{max-width:280px;margin:12px auto 8px;padding-top:16px}
   .brands h2{margin-bottom:24px;font-size:8px}
   .brand-grid{gap:16px}
